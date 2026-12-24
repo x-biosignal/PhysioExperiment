@@ -46,9 +46,9 @@ pe <- PhysioExperiment(
 pe <- logStep(pe, "filterSignals", params = list(low = 1, high = 40))
 provenance(pe)
 #>            step      activity                                   entity used
-#> 1 filterSignals filterSignals pe:filterSignals@2026-12-24T14:39:16.110 <NA>
+#> 1 filterSignals filterSignals pe:filterSignals@2026-12-24T15:23:03.399 <NA>
 #>   generated                agent   user package version       startedAtTime
-#> 1      <NA> runner@runnervmee2he runner    <NA>    <NA> 2026-12-24 14:39:16
+#> 1      <NA> runner@runnervmee2he runner    <NA>    <NA> 2026-12-24 15:23:03
 #>           endedAtTime           timestamp         params         params_json
-#> 1 2026-12-24 14:39:16 2026-12-24 14:39:16 low=1, high=40 {"low":1,"high":40}
+#> 1 2026-12-24 15:23:03 2026-12-24 15:23:03 low=1, high=40 {"low":1,"high":40}
 ```

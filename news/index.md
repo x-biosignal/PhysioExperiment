@@ -1,5 +1,11 @@
 # Changelog
 
+## PhysioExperiment 2.4.2
+
+- [`length()`](https://rdrr.io/r/base/length.html) returns the row count
+  even before an assay is named. This keeps newly resampled and merged
+  recordings valid during construction on R 4.7.
+
 ## PhysioExperiment 2.4.1
 
 - Support stricter superclass validation in R 4.7 for empty and

@@ -1,6 +1,7 @@
 # Length method for PhysioExperiment
 
-Returns the number of time points (rows) in the default assay.
+Returns the number of time points (rows) in the experiment, including
+during construction when the assays may still be unnamed.
 
 ## Usage
 
@@ -17,8 +18,7 @@ length(x)
 
 ## Value
 
-Integer scalar giving the number of time points (rows) in the default
-assay, or `0L` if no assays are present.
+Integer scalar giving the number of rows in the experiment.
 
 ## References
 

@@ -328,7 +328,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] PhysioExperiment_2.4.1 BiocStyle_2.40.0      
+#> [1] PhysioExperiment_2.4.2 BiocStyle_2.40.0      
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] Matrix_1.7-6                jsonlite_2.1.0             
