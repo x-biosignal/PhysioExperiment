@@ -4,7 +4,7 @@ pkgdown_sha: ~
 articles:
   event-handling: event-handling.html
   getting-started: getting-started.html
-last_built: 2026-12-24T14:11Z
+last_built: 2026-12-24T14:38Z
 urls:
   reference: https://x-biosignal.github.io/PhysioExperiment/reference
   article: https://x-biosignal.github.io/PhysioExperiment/articles

@@ -54,12 +54,12 @@ to <- PhysioExperiment(
 to <- withProvenance(from, to, "resample", params = list(to = 50))
 provenance(to)
 #>       step activity                              entity used generated
-#> 1   import   import   pe:import@2026-12-24T14:11:36.123 <NA>      <NA>
-#> 2 resample resample pe:resample@2026-12-24T14:11:36.131 <NA>      <NA>
+#> 1   import   import   pe:import@2026-12-24T14:39:27.553 <NA>      <NA>
+#> 2 resample resample pe:resample@2026-12-24T14:39:27.561 <NA>      <NA>
 #>                  agent   user package version       startedAtTime
-#> 1 runner@runnervmee2he runner    <NA>    <NA> 2026-12-24 14:11:36
-#> 2 runner@runnervmee2he runner    <NA>    <NA> 2026-12-24 14:11:36
+#> 1 runner@runnervmee2he runner    <NA>    <NA> 2026-12-24 14:39:27
+#> 2 runner@runnervmee2he runner    <NA>    <NA> 2026-12-24 14:39:27
 #>           endedAtTime           timestamp params params_json
-#> 1 2026-12-24 14:11:36 2026-12-24 14:11:36                 {}
-#> 2 2026-12-24 14:11:36 2026-12-24 14:11:36  to=50   {"to":50}
+#> 1 2026-12-24 14:39:27 2026-12-24 14:39:27                 {}
+#> 2 2026-12-24 14:39:27 2026-12-24 14:39:27  to=50   {"to":50}
 ```

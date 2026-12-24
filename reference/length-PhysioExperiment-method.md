@@ -32,7 +32,7 @@ list-like containers in Bioconductor." R package.
 ## See also
 
 [`dim,PhysioExperiment-method`](https://x-biosignal.github.io/PhysioExperiment/reference/dim-PhysioExperiment-method.md)
-for full dimensions,
+for container dimensions,
 [`nChannels`](https://x-biosignal.github.io/PhysioExperiment/reference/nChannels.md)
 for the number of channels,
 [`duration`](https://x-biosignal.github.io/PhysioExperiment/reference/duration.md)

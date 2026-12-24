@@ -1,6 +1,8 @@
 # Dim method for PhysioExperiment
 
-Returns the dimensions of the default assay.
+Returns the container dimensions on R 4.7 and later. On all R versions,
+use `dim(SummarizedExperiment::assay(x, 1L))` to obtain all dimensions
+of the first assay when present, including any sample or trial axes.
 
 ## Usage
 
@@ -17,8 +19,9 @@ dim(x)
 
 ## Value
 
-An integer vector of dimensions (time points by channels by samples for
-3D data), or `NULL` if no assays are present.
+On R 4.7 and later, the number of time points and channels, as for a
+`SummarizedExperiment`. On earlier versions, the full dimensions of the
+default assay or `NULL` if there is no default assay.
 
 ## References
 

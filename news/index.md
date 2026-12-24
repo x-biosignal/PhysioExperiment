@@ -1,5 +1,14 @@
 # Changelog
 
+## PhysioExperiment 2.4.1
+
+- Support stricter superclass validation in R 4.7 for empty and
+  multidimensional recordings. The container exposes time and channel
+  dimensions on R 4.7 and later. Use
+  `dim(SummarizedExperiment::assay(x))` for the complete dimensions of
+  an assay on every R version. Existing assay data and processing
+  history retain all dimensions.
+
 ## PhysioExperiment 2.4.0
 
 - This release coordinates 38 packages, including shared sampling
