@@ -1,0 +1,52 @@
+test_that("independent d and corrected g target the same population interval", {
+  # scipy.stats.nct inversion with df = 5 and effective sample size 12/7.
+  x <- c(3, 4, 6)
+  y <- c(1, 3, 2, 4)
+  d <- cohensD(x, y)
+  g <- cohensD(x, y, correction = "hedges")
+  expect_equal(d$d, 1.318524079084806, tolerance = 1e-10)
+  expect_equal(g$d, 1.108547382281926, tolerance = 1e-10)
+  expect_equal(c(d$ci_lower, d$ci_upper), c(-0.42512072609, 2.96446954685), tolerance = 1e-8)
+  expect_identical(c(d$ci_lower, d$ci_upper), c(g$ci_lower, g$ci_upper))
+  reverse <- cohensD(y, x)
+  expect_equal(c(reverse$ci_lower, reverse$ci_upper), -c(d$ci_upper, d$ci_lower), tolerance = 1e-8)
+  expect_lt(cohensD(x, y, conf_level = 0.9)$ci_upper, d$ci_upper)
+  expect_error(cohensD(x, y, conf_level = 1), "conf_level")
+  expect_error(cohensD(x, c(y, Inf)), "finite")
+})
+
+test_that("paired differences use complete pairs and preserve their order", {
+  x <- c(1:2, 90, 3:4, NA)
+  y <- c(1, 1, NA, 2, 3, 90)
+  ans <- cohensD(x, y, paired = TRUE)
+  expect_equal(c(ans$n_x, ans$n_y), c(4, 4))
+  expect_equal(ans$d, 1.5)
+  expect_equal(c(ans$ci_lower, ans$ci_upper), c(-0.04067663851, 2.96360985172), tolerance = 1e-8)
+  expect_equal(cohensD(x, y)$n_x, 5)
+  expect_error(cohensD(1:3, 1:2, paired = TRUE), "equal lengths")
+  expect_error(cohensD(c(1, NA), 1:2), "at least two")
+  expect_true(is.na(cohensD(1:4, 2:5, paired = TRUE)$d))
+  expect_true(is.na(cohensD(1:2, c(0, 0), paired = TRUE, correction = "hedges")$d))
+})
+
+test_that("Glass accounts for variance in the numerator and handles a flat control", {
+  # Independent t integration, conditioning on the active group t statistic.
+  x <- c(1, 4, 12, 14, 17, 21)
+  a <- cohensD(x, 2:9, pooled = FALSE)
+  expect_equal(c(a$ci_lower, a$ci_upper), c(-0.84365161962, 6.27299508109), tolerance = 1e-7)
+  b <- cohensD(1:5, 6:9, pooled = FALSE)
+  expect_equal(c(b$ci_lower, b$ci_upper), c(-6.87187874426, -0.55454747587), tolerance = 1e-7)
+  missing <- cohensD(x, rep(1, 4), pooled = FALSE)
+  expect_true(all(is.na(c(missing$d, missing$ci_lower, missing$ci_upper))))
+  large <- cohensD(101:104, 1:4)
+  expect_equal(c(large$ci_lower, large$ci_upper), c(35.1491722907, 120.2252035609), tolerance = 1e-8)
+})
+
+test_that("one-way effect sizes retain only observed score and group pairs", {
+  labels <- factor(c("A", "A", "B", "B", NA, "A"), levels = c("A", "B", "unused"))
+  e <- etaSquared(c(1, 2, 4, 6, 100, NA), labels)
+  expect_equal(e$eta_sq, 12.25 / 14.75)
+  expect_equal(e$omega_sq, 11 / 16)
+  expect_error(etaSquared(1:2, c("A", "B")), "degrees of freedom")
+  expect_true(is.na(etaSquared(rep(1, 4), rep(1:2, 2))$eta_sq))
+})

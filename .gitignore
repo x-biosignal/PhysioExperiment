@@ -1,0 +1,32 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+inst/doc
+docs/
+.worktrees/
+src/*.o
+src/*.so
+src/*.a
+src/*.dylib
+*.Rcheck/
+*.tar.gz
+.DS_Store
+inst/gui/node_modules/
+inst/gui/dist/
+inst/gui/.vite/
+renv/library/
+renv/staging/
+renv/sandbox/
+
+# --- build junk anywhere in the monorepo ---
+**/src/*.o
+**/src/*.so
+__pycache__/
+Rplots.pdf
+.man_root_bak/
+.venv/
+
+
+# local build output (R CMD build/INSTALL staging; regenerable)
+build/

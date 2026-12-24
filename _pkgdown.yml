@@ -1,0 +1,205 @@
+url: https://x-biosignal.github.io/PhysioExperiment/
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#2c3e50"
+navbar:
+  structure:
+    left: [reference, articles, news]
+    right: [search, github]
+reference:
+  - title: Recordings and assays
+    contents:
+      - PhysioExperiment
+      - PhysioExperiment-class
+      - defaultAssay
+      - duration
+      - samplingRate
+      - assaySamplingRates
+      - setAssaySamplingRate
+      - inheritAssaySamplingRate
+      - cbindPhysio
+      - rbindPhysio
+      - extractWindow
+      - asMultiAssayExperiment
+      - asMSKTracker
+      - readPhysioRDS
+  - title: Subsetting and display
+    contents:
+      - "[,PhysioExperiment,ANY,ANY,ANY-method"
+      - "as.data.frame,PhysioExperiment-method"
+      - "dim,PhysioExperiment-method"
+      - "length,PhysioExperiment-method"
+      - "show,PhysioExperiment-method"
+      - "summary,PhysioExperiment-method"
+  - title: Channels and electrodes
+    contents:
+      - channelInfo
+      - "channelInfo<-"
+      - channelNames
+      - "channelNames<-"
+      - nChannels
+      - pickChannels
+      - dropChannels
+      - renameChannels
+      - setChannelTypes
+      - setChannelUnits
+      - getChannelsByType
+      - setElectrodePositions
+      - getElectrodePositions
+      - applyMontage
+      - getReference
+      - setReference
+  - title: Events and queries
+    contents:
+      - PhysioEvents
+      - PhysioEvents-class
+      - "show,PhysioEvents-method"
+      - getEvents
+      - setEvents
+      - addEvents
+      - removeEvents
+      - nEvents
+      - eventQuery
+      - EventQuery-class
+      - filterType
+      - filterValue
+      - resolveQuery
+  - title: Time and missing samples
+    contents:
+      - timeIndex
+      - timeWindow
+      - samplesToTime
+      - timeToSamples
+      - hasMeasuredTimes
+      - detectGaps
+      - hasNA
+      - checkNA
+      - naSummary
+      - handleNA
+      - replaceNA
+      - fillEdgeNA
+  - title: Multiple streams and sampling rates
+    contents:
+      - MultiPhysioExperiment
+      - MultiPhysioExperiment-class
+      - MultiPhysioExperiment-methods
+      - MultiRatePhysioExperiment-class
+      - "[,MultiPhysioExperiment,ANY,ANY,ANY-method"
+      - nStreams
+      - streams
+      - streamNames
+      - streamRates
+      - streamTimeIndex
+      - streamCoverage
+      - commonClock
+      - alignStreams
+      - resampleToCommon
+  - title: Cohorts and follow-up
+    contents:
+      - PhysioCohort
+      - PhysioCohort-class
+      - PhysioCohort-methods
+      - PhysioLongitudinal
+      - PhysioLongitudinal-class
+      - PhysioLongitudinal-methods
+      - "design,PhysioLongitudinal-method"
+      - cohortData
+      - cohortDesign
+      - addSubject
+      - subject
+      - subjectData
+      - subjectIds
+      - subjects
+      - subsetCohort
+      - addSession
+      - session
+      - sessions
+      - recordings
+      - recordingMap
+  - title: Trials, waveforms and features
+    contents:
+      - trial
+      - trials
+      - trialSet
+      - trialIntervals
+      - trialCoverage
+      - elapsedBetweenTrials
+      - subjectTrials
+      - cohortTrials
+      - aggregateTrials
+      - aggregateTrialWaveforms
+      - extractTrialFeatures
+      - aggregatePhysioFeatures
+  - title: Harmonization
+    contents:
+      - harmonize
+      - harmonizeChannels
+      - harmonizeMontage
+      - harmonizeReference
+      - harmonizeReport
+  - title: Biomarkers and normative references
+    contents:
+      - PhysioBiomarker
+      - PhysioBiomarker-class
+      - physioBiomarker
+      - is.PhysioBiomarker
+      - as.data.frame.PhysioBiomarker
+      - format.PhysioBiomarker
+      - NormativeReference
+      - NormativeReference-class
+      - NormativeReference-compare
+      - normativeLookup
+  - title: Reliability and effect sizes
+    contents:
+      - icc
+      - sem
+      - mdc
+      - changeScores
+      - blandAltman
+      - cohensD
+      - etaSquared
+      - waveformCMC
+      - waveformICC
+      - waveformReliability
+  - title: Circular statistics, functional data and connectivity
+    contents:
+      - circularSummary
+      - circularLinearCorrelation
+      - rayleighTest
+      - watsonWilliamsTest
+      - fPCA
+      - print.fpca_result
+      - reconstructFPCA
+      - registerCurves
+      - mvarFit
+      - mvarOrderSelect
+      - mvarTransfer
+      - wpliEstimate
+  - title: Analysis results and provenance
+    contents:
+      - AnalysisResult
+      - AnalysisResult-class
+      - AnalysisResult-accessors
+      - AnalysisResult-carrier
+      - provenance
+      - provenanceHash
+      - addProvenance
+      - appendProvenance
+      - recordActivity
+      - logStep
+      - withProvenance
+  - title: Plot styling
+    contents:
+      - theme_physio
+      - physioPalette
+      - scale_color_physio
+  - title: Registry and migration
+    contents:
+      - physio-registry
+      - registerOperation
+      - registerReader
+      - registerWriter
+      - migrateContainer
+      - multiphysio-legacy-accessors
+      - deprecate_physio
