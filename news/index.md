@@ -1,5 +1,12 @@
 # Changelog
 
+## PhysioExperiment 2.4.3
+
+### Documentation
+
+- Link the longitudinal study example directly to the design accessor
+  for PhysioLongitudinal objects.
+
 ## PhysioExperiment 2.4.2
 
 - [`length()`](https://rdrr.io/r/base/length.html) returns the row count

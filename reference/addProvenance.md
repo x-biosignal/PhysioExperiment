@@ -61,9 +61,9 @@ provenance(pe)
 #>                step          activity
 #> 1 conformalInterval conformalInterval
 #>                                         entity used generated
-#> 1 pe:conformalInterval@2026-12-24T15:22:56.996 <NA>      <NA>
+#> 1 pe:conformalInterval@2026-12-24T16:04:33.668 <NA>      <NA>
 #>                  agent   user package version       startedAtTime
-#> 1 runner@runnervmee2he runner    <NA>    <NA> 2026-12-24 15:22:56
+#> 1 runner@runnervmee2he runner    <NA>    <NA> 2026-12-24 16:04:33
 #>           endedAtTime           timestamp  params params_json
-#> 1 2026-12-24 15:22:56 2026-12-24 15:22:56 seed=42 {"seed":42}
+#> 1 2026-12-24 16:04:33 2026-12-24 16:04:33 seed=42 {"seed":42}
 ```

@@ -39,7 +39,7 @@ A `PhysioLongitudinal` with sessions in chronological order.
 
 [`sessions`](https://x-biosignal.github.io/PhysioExperiment/reference/sessions.md),
 [`addSession`](https://x-biosignal.github.io/PhysioExperiment/reference/addSession.md),
-`design`
+[`design`](https://x-biosignal.github.io/PhysioExperiment/reference/design.md)
 
 ## Examples
 
